@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a panel",
+        "data": {
+          "name": "Name",
+          "host": "IP address",
+          "username": "User name",
+          "key_file": "SSH private key file"
+        },
+        "data_description": {
+          "key_file": "Path on the Home Assistant machine. The key is read from there and not copied."
+        }
+      },
+      "confirm": {
+        "title": "Is this your panel?",
+        "description": "Found a {model} on firmware {firmware}.\n\nIts host key fingerprint is `{fingerprint}`. From now on, only a panel with this key is trusted."
+      },
+      "reconfigure": {
+        "title": "Change the address or key",
+        "data": {
+          "host": "IP address",
+          "username": "User name",
+          "key_file": "SSH private key file"
+        },
+        "data_description": {
+          "key_file": "Path on the Home Assistant machine. The key is read from there and not copied."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Panel refused, or changed",
+        "description": "Either the panel refused the SSH key, or its host key is not the saved one. A factory reset changes the host key. If you did not reset this panel, find out why before you continue.",
+        "data": {
+          "host": "IP address",
+          "username": "User name",
+          "key_file": "SSH private key file"
+        },
+        "data_description": {
+          "key_file": "Path on the Home Assistant machine. The key is read from there and not copied."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the panel's SSH console.",
+      "invalid_auth": "The panel refused the key, or the key file cannot be used.",
+      "not_a_panel": "This device did not answer like a Crestron touch panel."
+    },
+    "abort": {
+      "already_configured": "This panel is already set up.",
+      "unique_id_mismatch": "That is a different panel.",
+      "reauth_successful": "The panel was updated.",
+      "reconfigure_successful": "The panel was updated."
+    }
+  },
+  "entity": {
+    "light": {
+      "light_bar": {
+        "name": "Light bar"
+      },
+      "screen": {
+        "name": "Screen"
+      }
+    },
+    "switch": {
+      "auto_brightness": {
+        "name": "Auto brightness"
+      }
+    },
+    "button": {
+      "reload": {
+        "name": "Reload"
+      },
+      "reboot": {
+        "name": "Reboot"
+      }
+    },
+    "number": {
+      "standby_timeout": {
+        "name": "Standby timeout"
+      },
+      "volume": {
+        "name": "Volume"
+      },
+      "key_backlight": {
+        "name": "Key backlight"
+      }
+    },
+    "sensor": {
+      "temperature": {
+        "name": "Internal temperature"
+      },
+      "started": {
+        "name": "Last started"
+      },
+      "ambient_light": {
+        "name": "Ambient light"
+      }
+    }
+  }
+}
